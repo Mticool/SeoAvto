@@ -4,8 +4,8 @@ const initialNodes = [
   {
     id: 'node-1',
     type: 'video',
-    position: { x: 80, y: 80 },
-    size: { width: 480, height: 270 },
+    position: { x: 500, y: 100 },
+    size: { width: 460, height: 460 },
     label: 'Video Generator',
     actualSize: '1920 × 1080',
     properties: {
@@ -13,34 +13,21 @@ const initialNodes = [
       ratio: '16:9',
       duration: '5s',
       quality: '720P',
+      resolution: '1K',
       prompt: '',
     },
   },
   {
     id: 'node-2',
     type: 'image',
-    position: { x: 600, y: 80 },
-    size: { width: 260, height: 260 },
+    position: { x: 80, y: 140 },
+    size: { width: 340, height: 380 },
     label: 'Image Generator',
     actualSize: '1024 × 1024',
     properties: {
-      model: 'DALL-E 3',
+      model: 'Nano Banana Pro',
       ratio: '1:1',
-      prompt: '',
-    },
-  },
-  {
-    id: 'node-3',
-    type: 'video',
-    position: { x: 900, y: 80 },
-    size: { width: 180, height: 320 },
-    label: 'Video Generator',
-    actualSize: '720 × 1280',
-    properties: {
-      model: 'Sora 2',
-      ratio: '9:16',
-      duration: '12s',
-      quality: '720P',
+      resolution: '1K',
       prompt: '',
     },
   },
@@ -51,17 +38,14 @@ function cloneNodes(nodes) {
 }
 
 export const useStore = create((set, get) => ({
-  // --- Zoom ---
   zoom: 26,
   setZoom: (val) => set({ zoom: Math.max(10, Math.min(500, val)) }),
   zoomIn: () => set((s) => ({ zoom: Math.min(500, s.zoom + 4) })),
   zoomOut: () => set((s) => ({ zoom: Math.max(10, s.zoom - 4) })),
 
-  // --- Tool ---
   activeTool: 'select',
   setTool: (tool) => set({ activeTool: tool }),
 
-  // --- Nodes ---
   nodes: initialNodes,
   selectedId: null,
 
@@ -81,14 +65,15 @@ export const useStore = create((set, get) => ({
       id,
       type,
       position: { x: 150 + Math.random() * 100, y: 150 + Math.random() * 100 },
-      size: isVideo ? { width: 480, height: 270 } : { width: 260, height: 260 },
+      size: isVideo ? { width: 460, height: 460 } : { width: 340, height: 380 },
       label: isVideo ? 'Video Generator' : 'Image Generator',
       actualSize: isVideo ? '1920 × 1080' : '1024 × 1024',
       properties: {
-        model: isVideo ? 'Kling 2.6' : 'DALL-E 3',
+        model: isVideo ? 'Kling 2.6' : 'Nano Banana Pro',
         ratio: isVideo ? '16:9' : '1:1',
         duration: isVideo ? '5s' : undefined,
         quality: isVideo ? '720P' : undefined,
+        resolution: '1K',
         prompt: '',
       },
     }
@@ -109,18 +94,14 @@ export const useStore = create((set, get) => ({
     set({ nodes: nodes.map((n) => (n.id === id ? { ...n, position } : n)) })
   },
 
-  moveNodeDone: () => {
-    get()._pushHistory(get().nodes)
-  },
+  moveNodeDone: () => { get()._pushHistory(get().nodes) },
 
   resizeNode: (id, size) => {
     const { nodes } = get()
     set({ nodes: nodes.map((n) => (n.id === id ? { ...n, size } : n)) })
   },
 
-  resizeNodeDone: () => {
-    get()._pushHistory(get().nodes)
-  },
+  resizeNodeDone: () => { get()._pushHistory(get().nodes) },
 
   updateNodeProperty: (id, key, value) => {
     const { nodes } = get()
@@ -145,7 +126,6 @@ export const useStore = create((set, get) => ({
     set({ nodes: updated, selectedId: newNode.id })
   },
 
-  // --- History (Undo/Redo) ---
   history: [cloneNodes(initialNodes)],
   historyIndex: 0,
 
@@ -171,15 +151,12 @@ export const useStore = create((set, get) => ({
     set({ nodes: cloneNodes(history[newIndex]), historyIndex: newIndex })
   },
 
-  // --- Right Panel ---
-  showRightPanel: true,
+  showRightPanel: false,
   toggleRightPanel: () => set((s) => ({ showRightPanel: !s.showRightPanel })),
 
-  // --- Mode ---
   mode: 'agent',
   setMode: (mode) => set({ mode }),
 
-  // --- Chat ---
   chatMessages: [
     { id: 1, role: 'bot', text: "Hi! I'm your design agent. How can I help you today?" },
   ],
@@ -191,7 +168,6 @@ export const useStore = create((set, get) => ({
     set({ chatMessages: [...chatMessages, userMsg, botMsg] })
   },
 
-  // --- Toast ---
   toast: null,
   showToast: (message) => {
     set({ toast: message })
@@ -202,9 +178,9 @@ export const useStore = create((set, get) => ({
 function generateBotResponse(input) {
   const lower = input.toLowerCase()
   if (lower.includes('logo')) return 'I can help create a logo! Let me set up a Logo & Branding workspace.'
-  if (lower.includes('video')) return 'Video Generator is ready. Choose your model and describe what you want to create.'
-  if (lower.includes('image')) return 'Image Generator is ready. Type your prompt and I\'ll generate an image!'
+  if (lower.includes('video')) return 'Video Generator is ready. Choose your model and describe what you want.'
+  if (lower.includes('image')) return 'Image Generator is ready. Type your prompt!'
   if (lower.includes('hello') || lower.includes('hi') || lower.includes('привет'))
-    return 'Hello! Ready to help with your design project. What would you like to create?'
-  return 'I\'ll work on that for you. Let me analyze your request and prepare the best approach.'
+    return 'Hello! Ready to help with your design. What would you like to create?'
+  return "I'll work on that. Let me analyze your request."
 }

@@ -4,12 +4,10 @@ import { useStore } from './store'
 import Header from './components/Header'
 import Toolbar from './components/Toolbar'
 import Canvas from './components/Canvas'
-import BottomPanel from './components/BottomPanel'
-import RightPanel from './components/RightPanel'
+import StatusBar from './components/StatusBar'
 
 export default function App() {
   const selectedId = useStore((s) => s.selectedId)
-  const showRightPanel = useStore((s) => s.showRightPanel)
   const toast = useStore((s) => s.toast)
   const setTool = useStore((s) => s.setTool)
   const undo = useStore((s) => s.undo)
@@ -36,12 +34,8 @@ export default function App() {
             e.preventDefault()
             if (selectedId) { duplicateNode(selectedId); showToast('Duplicated') }
             break
-          case '=': case '+':
-            e.preventDefault(); zoomIn()
-            break
-          case '-':
-            e.preventDefault(); zoomOut()
-            break
+          case '=': case '+': e.preventDefault(); zoomIn(); break
+          case '-': e.preventDefault(); zoomOut(); break
         }
         return
       }
@@ -66,9 +60,8 @@ export default function App() {
       <div className="editor-container">
         <Toolbar />
         <Canvas />
-        {showRightPanel && <RightPanel />}
       </div>
-      {selectedId && <BottomPanel />}
+      <StatusBar />
       {toast && <div className="toast">{toast}</div>}
     </div>
   )
