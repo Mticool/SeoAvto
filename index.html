@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lovart | AI Design Agent Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo" id="logoMenu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect width="24" height="24" rx="6" fill="#4F46E5"/>
+          <path d="M7 8h10M7 12h10M7 16h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">Lovart</span>
+      </div>
+      <!-- Logo Dropdown Menu -->
+      <div class="dropdown-menu logo-dropdown" id="logoDropdown">
+        <div class="dropdown-item"><span>Home</span><span class="shortcut">Ctrl+H</span></div>
+        <div class="dropdown-item"><span>Project</span></div>
+        <div class="dropdown-item"><span>New Project</span><span class="shortcut">Ctrl+N</span></div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-item"><span>Import Images</span><span class="shortcut">Ctrl+I</span></div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-item"><span>Undo</span><span class="shortcut">Ctrl+Z</span></div>
+        <div class="dropdown-item"><span>Redo</span><span class="shortcut">Ctrl+Shift+Z</span></div>
+        <div class="dropdown-item"><span>Duplicate Selection</span><span class="shortcut">Ctrl+D</span></div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-item"><span>Zoom to Fit</span></div>
+        <div class="dropdown-item"><span>Zoom In</span><span class="shortcut">Ctrl++</span></div>
+        <div class="dropdown-item"><span>Zoom Out</span><span class="shortcut">Ctrl+-</span></div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-item text-danger"><span>Delete Project</span></div>
+      </div>
+
+      <div class="project-name">
+        <span class="project-title" contenteditable="true">Untitled</span>
+      </div>
+      <div class="network-status">
+        <span class="status-dot"></span>
+        <span>Network slow</span>
+      </div>
+    </div>
+    <div class="topbar-center">
+      <div class="zoom-controls">
+        <button class="zoom-btn" id="zoomOut">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <span class="zoom-value" id="zoomValue">25%</span>
+        <button class="zoom-btn" id="zoomIn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="topbar-btn" id="historyBtn" title="History">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="topbar-btn" id="filesBtn" title="Generated Files">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="topbar-btn share-btn" id="shareBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Share</span>
+      </button>
+      <button class="topbar-btn" id="settingsBtn" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="avatar">A</div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="main-layout">
+    <!-- Left Toolbar -->
+    <aside class="toolbar">
+      <div class="tool-item active" data-tool="select" title="Select (V)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4l7.07 17 2.51-7.39L21 11.07z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="tool-item" data-tool="add" title="Add to Canvas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <!-- Add submenu -->
+        <div class="tool-submenu" id="addSubmenu">
+          <div class="submenu-item" data-action="upload-image">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2"/></svg>
+            <span>Upload Image</span>
+          </div>
+          <div class="submenu-item" data-action="upload-video">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg>
+            <span>Upload Video</span>
+          </div>
+          <div class="submenu-item" data-action="add-frame">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2"/></svg>
+            <span>Frame</span>
+          </div>
+        </div>
+      </div>
+      <div class="tool-item" data-tool="shapes" title="Shapes (R)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/></svg>
+        <!-- Shapes submenu -->
+        <div class="tool-submenu" id="shapesSubmenu">
+          <div class="submenu-item" data-action="rect"><span>Rectangle</span></div>
+          <div class="submenu-item" data-action="circle"><span>Circle</span></div>
+          <div class="submenu-item" data-action="triangle"><span>Triangle</span></div>
+          <div class="submenu-item" data-action="star"><span>Star</span></div>
+        </div>
+      </div>
+      <div class="tool-item" data-tool="text" title="Text (T)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7V4h16v3M9 20h6M12 4v16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="tool-item" data-tool="pencil" title="Pencil/Pen (P)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M17 3a2.83 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z" stroke="currentColor" stroke-width="2"/></svg>
+        <!-- Pencil submenu -->
+        <div class="tool-submenu" id="pencilSubmenu">
+          <div class="submenu-header">Brush Settings</div>
+          <div class="submenu-slider">
+            <label>Size: <span id="brushSize">20</span>px</label>
+            <input type="range" min="1" max="100" value="20" id="brushSizeSlider">
+          </div>
+          <div class="submenu-slider">
+            <label>Opacity: <span id="brushOpacity">100</span>%</label>
+            <input type="range" min="1" max="100" value="100" id="brushOpacitySlider">
+          </div>
+        </div>
+      </div>
+      <div class="toolbar-divider"></div>
+      <div class="tool-item" data-tool="layers" title="Layers">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="tool-item" data-tool="frames" title="Frames/Pages">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="9" height="9" rx="1" stroke="currentColor" stroke-width="2"/><rect x="13" y="2" width="9" height="9" rx="1" stroke="currentColor" stroke-width="2"/><rect x="2" y="13" width="9" height="9" rx="1" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="9" height="9" rx="1" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+    </aside>
+
+    <!-- Canvas Area -->
+    <main class="canvas-area" id="canvasArea">
+      <div class="canvas-container" id="canvasContainer">
+        <!-- Video Generator 1920x1080 -->
+        <div class="canvas-element video-gen-landscape" id="element1" data-type="video">
+          <div class="element-label">Video Generator <span class="element-size">1920 x 1080</span></div>
+          <div class="element-canvas">
+            <div class="play-button">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="23" fill="rgba(255,255,255,0.9)" stroke="#cbd5e1" stroke-width="1"/>
+                <path d="M19 14l14 10-14 10V14z" fill="#64748b"/>
+              </svg>
+            </div>
+          </div>
+          <!-- Video Controls -->
+          <div class="video-controls">
+            <div class="control-row">
+              <div class="prompt-input">
+                <input type="text" placeholder="What are we creating today..." id="videoPrompt">
+                <button class="generate-btn" title="Generate">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="control-row controls-bottom">
+              <button class="ctrl-btn active">Frames</button>
+              <button class="ctrl-btn">Motion Control</button>
+              <div class="ctrl-select" id="modelSelect">
+                <span class="select-value" id="modelValue">Kling 2.6</span>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <!-- Model Dropdown -->
+                <div class="select-dropdown" id="modelDropdown">
+                  <div class="select-option active" data-value="Kling 2.6">Kling 2.6</div>
+                  <div class="select-option" data-value="Sora 2">Sora 2</div>
+                  <div class="select-option" data-value="Veo 3.1">Veo 3.1</div>
+                  <div class="select-option" data-value="Wan 2.1">Wan 2.1</div>
+                  <div class="select-option" data-value="Hailuo">Hailuo</div>
+                </div>
+              </div>
+              <div class="ctrl-select" id="ratioSelect">
+                <span class="select-value" id="ratioValue">16:9</span>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <div class="select-dropdown" id="ratioDropdown">
+                  <div class="select-option active" data-value="16:9">16:9</div>
+                  <div class="select-option" data-value="9:16">9:16</div>
+                  <div class="select-option" data-value="1:1">1:1</div>
+                  <div class="select-option" data-value="4:3">4:3</div>
+                </div>
+              </div>
+              <div class="ctrl-select" id="durationSelect">
+                <span class="select-value" id="durationValue">5s</span>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <div class="select-dropdown" id="durationDropdown">
+                  <div class="select-option" data-value="4s">4s</div>
+                  <div class="select-option active" data-value="5s">5s</div>
+                  <div class="select-option" data-value="8s">8s</div>
+                  <div class="select-option" data-value="10s">10s</div>
+                  <div class="select-option" data-value="12s">12s</div>
+                </div>
+              </div>
+              <div class="credit-counter">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>25</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image Generator 1024x1024 -->
+        <div class="canvas-element image-gen-square" id="element2" data-type="image">
+          <div class="element-label">Image Generator <span class="element-size">1024 x 1024</span></div>
+          <div class="element-canvas square">
+            <div class="placeholder-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#94a3b8" stroke-width="1.5"/><circle cx="8.5" cy="8.5" r="1.5" fill="#94a3b8"/><path d="M21 15l-5-5L5 21" stroke="#94a3b8" stroke-width="1.5"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Generator 720x1280 (vertical) -->
+        <div class="canvas-element video-gen-portrait" id="element3" data-type="video">
+          <div class="element-label">Video Generator <span class="element-size">720 x 1280</span></div>
+          <div class="element-canvas portrait">
+            <div class="play-button">
+              <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="23" fill="rgba(255,255,255,0.9)" stroke="#cbd5e1" stroke-width="1"/>
+                <path d="M19 14l14 10-14 10V14z" fill="#64748b"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Panel -->
+    <aside class="right-panel" id="rightPanel">
+      <!-- Mode Tabs -->
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="agent">Agent</button>
+        <button class="mode-tab" data-mode="image-gen">Image Gen</button>
+        <button class="mode-tab" data-mode="video-gen">Video Gen</button>
+      </div>
+
+      <!-- Skills Section -->
+      <div class="skills-section">
+        <h3 class="section-title">Try these Lovart Skills</h3>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-icon" style="background: linear-gradient(135deg, #818cf8, #6366f1);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#fff" stroke-width="2"/><path d="M2 17l10 5 10-5" stroke="#fff" stroke-width="2"/></svg>
+            </div>
+            <span>Logo & Branding</span>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon" style="background: linear-gradient(135deg, #f472b6, #ec4899);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3V2z" stroke="#fff" stroke-width="2"/></svg>
+            </div>
+            <span>Social Media</span>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon" style="background: linear-gradient(135deg, #34d399, #10b981);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" stroke="#fff" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="#fff" stroke-width="2"/></svg>
+            </div>
+            <span>Storyboard</span>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="#fff" stroke-width="2"/><path d="M4 9h16M9 4v16" stroke="#fff" stroke-width="2"/></svg>
+            </div>
+            <span>Brochures</span>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon" style="background: linear-gradient(135deg, #fb923c, #f97316);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 12V8H6a2 2 0 01-2-2c0-1.1.9-2 2-2h12v4" stroke="#fff" stroke-width="2"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4" stroke="#fff" stroke-width="2"/><path d="M18 12a2 2 0 000 4h4v-4h-4z" stroke="#fff" stroke-width="2"/></svg>
+            </div>
+            <span>Amazon Listing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Promo Banner -->
+      <div class="promo-banner">
+        <div class="promo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="#fbbf24"/></svg>
+        </div>
+        <div class="promo-text">
+          <strong>Special Offer!</strong>
+          <p>Get 365 days free access to Nano Banana Pro!</p>
+        </div>
+        <button class="promo-close" id="promoClose">&times;</button>
+      </div>
+
+      <!-- Agent Chat -->
+      <div class="agent-chat">
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-message bot">
+            <div class="bot-avatar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#4F46E5"/><path d="M8 14s1.5 2 4 2 4-2 4-2" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="10" r="1" fill="#fff"/><circle cx="15" cy="10" r="1" fill="#fff"/></svg>
+            </div>
+            <div class="message-content">
+              <p>Hi! I'm your design agent. How can I help you today?</p>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" placeholder="Ask the agent..." id="chatInput">
+          <button class="chat-send" id="chatSend">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Layers Panel (hidden by default) -->
+  <div class="layers-panel" id="layersPanel">
+    <div class="layers-header">
+      <h3>Layers</h3>
+      <button class="layers-close" id="layersClose">&times;</button>
+    </div>
+    <div class="layers-list">
+      <div class="layer-item" data-element="element3">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Video Generator 720x1280</span>
+      </div>
+      <div class="layer-item" data-element="element2">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Image Generator 1024x1024</span>
+      </div>
+      <div class="layer-item" data-element="element1">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Video Generator 1920x1080</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Panel -->
+  <div class="overlay-panel" id="historyPanel">
+    <div class="overlay-header">
+      <h3>History</h3>
+      <button class="overlay-close" data-close="historyPanel">&times;</button>
+    </div>
+    <div class="overlay-search">
+      <input type="text" placeholder="Search history...">
+    </div>
+    <div class="overlay-content">
+      <button class="new-chat-btn">+ New Chat</button>
+      <p class="empty-state">No history yet</p>
+    </div>
+  </div>
+
+  <!-- Generated Files Panel -->
+  <div class="overlay-panel" id="filesPanel">
+    <div class="overlay-header">
+      <h3>Generated Files</h3>
+      <button class="overlay-close" data-close="filesPanel">&times;</button>
+    </div>
+    <div class="overlay-content">
+      <p class="empty-state">No generated files yet</p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
